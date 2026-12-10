@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "nonempty finite sequence of nonnegative integers $k=b_1\\le b_2\\le\\cdots\\le b_t=m$.",
+      "id": "sequence-endpoints",
+      "lean_fragment": "b.head? = some k ∧ b.getLast? = some m ∧ b.Pairwise (· ≤ ·)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each value must occur fewer than $n$ times",
+      "id": "multiplicity",
+      "lean_fragment": "(∀ x ∈ b, b.count x < n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\prod_{i=1}^{t}b_i=c^n$ for some integer $c$.",
+      "id": "perfect-power",
+      "lean_fragment": "∃ c : ℤ, ((b.prod : ℕ) : ℤ) = c ^ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $T(n,k)$ be the least $m$ for which",
+      "id": "power-sequence-minimum",
+      "lean_fragment": "if h : ∃ m b, KageyA343825.Valid n k m b then Nat.find h else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exist integers $e_k,\\ldots,e_m$ such that $e_k\\ne0$ and $\\prod_{j=k}^{m} j^{e_j}=1$ in $\\mathbb{Q}$.",
+      "id": "integer-exponent-relation",
+      "lean_fragment": "∃ e : ℕ → ℤ, e k ≠ 0 ∧ ∏ j ∈ Finset.Icc k m, ((j : ℚ) ^ e j) = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $k\\ge1$, let $\\mathrm{A071537}(k)$ be the least integer $m\\ge k$",
+      "id": "relation-minimum",
+      "lean_fragment": "if h : ∃ m, k ≤ m ∧ KageyA343825.Relation k m then Nat.find h else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In Lean, each minimum is assigned $0$ when its defining set is empty.",
+      "id": "zero-fallback",
+      "lean_fragment": "if h : ∃ m b, KageyA343825.Valid n k m b then Nat.find h else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every positive integer $k$, there exists a nonnegative integer $N$ such that $T(p,k)=\\mathrm{A071537}(k)$ for every prime $p\\ge N$.",
+      "id": "eventual-equality",
+      "lean_fragment": "∀ k : ℕ, 1 ≤ k → ∃ N : ℕ, ∀ p : ℕ, p.Prime → N ≤ p →\n    KageyA343825.T p k = KageyA343825.A071537 k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c2c48ad72c47db59d25813fb426df8c0e5d7f781",
+  "reading": {
+    "en": {
+      "contribution": "The target asserts exact equality of the two minima at every prime beyond a threshold chosen for each positive starting index. A finite relation with a nonzero first exponent determines the comparison endpoint.",
+      "credit": "Peter Kagey is credited for the conjecture in the third comment of OEIS A343825. The author date is the entry date. OEIS A071537 supplies the comparison sequence, and the pinned TrureTuring theorem supplies the proof.",
+      "motivation": "The two tables encode multiplicative dependence through different constraints. Fixing a starting value lets the conjecture compare their least endpoints as the prime exponent grows.",
+      "statement": "Prove that for every positive integer $k$, there exists a nonnegative integer $N$ such that $T(p,k)=\\mathrm{A071537}(k)$ for every prime $p\\ge N$.",
+      "title": "Kagey’s OEIS A343825 conjecture on eventual equality of power-sequence minima"
+    },
+    "zh": {
+      "contribution": "目标要求对每个正起始下标选取一个阈值，使两个最小末项在达到阈值的每个素数指数处完全相等。比较数列的定义要求乘法关系的首项指数非零。",
+      "credit": "猜想见 Peter Kagey 署名的 OEIS A343825 第三条评论，日期采用条目署名日期。比较数列来自 OEIS A071537，完整证明归于固定提交中的 TrureTuring 定理。",
+      "motivation": "两个最小末项分别由重数受限的完全幂数列和整数指数乘法关系定义。固定起始下标后，可以比较这两个末项随素数指数增大时的取值。",
+      "statement": "证明对每个正整数 $k$，都存在非负整数 $N$，使得对每个满足 $p\\ge N$ 的素数 $p$，都有 $T(p,k)=\\mathrm{A071537}(k)$。",
+      "title": "Kagey 的 OEIS A343825 素数次幂数列最小末项猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-141056-BB0F-KageyA343825PrimePowerSequenceMinima",
+  "review_scope": {
+    "boundary_cases": "The source illustrates the special row n = 1 in EXAMPLE. The target ranges over prime rows. It includes k = 1 and p = N when N is prime, and T is also defined for k = 0 in the manuscript.",
+    "correspondence": {
+      "conclusion": "The least attainable endpoint T(p,k) equals the least attainable endpoint A071537(k) for every prime in the threshold range.",
+      "correspondence": "The frozen definitions and wishpool_target_prop have the bodies of the pinned Valid, T, Relation, A071537 and claim after expanding the local name qualifiers and normalizing whitespace.",
+      "definitions": "The source NAME gives a nondecreasing sequence with strict multiplicity bound and integer nth-power product. Its linked A071537 uses an inclusive interval with signed exponents, nonzero first exponent, and product one.",
+      "hypotheses": "The target takes k positive and p prime with p at least the natural threshold N. The relevant T rows have n ≥ 2, and A071537 starts at k = 1.",
+      "reviewer": "site-review-NF8GrkW3Im30d3SuWPUBnysIqKey4G-rvweEtOSS6xM",
+      "scope": "This is the fixed-index eventual equality conjecture. The explicit threshold, exceptional-prime characterization, and prime-row permutation have their own archive entries and obligations.",
+      "source_statement": "A343825 COMMENTS, third entry, asks for equality with A071537 at all sufficiently large primes for each fixed k. The frozen English and Chinese make the dependent threshold explicit."
+    },
+    "dependencies": "The frozen target imports Mathlib for lists, finite products, powers, Nat.find and primality. The proof wrapper binds the affirmative theorem to the recorded TrureTuring revision.",
+    "domains": "The row exponent, endpoints, threshold and list entries are natural numbers. The power root and relation exponents are integers, and products with signed exponents are formed in the rationals.",
+    "nonvacuity": "At positive k the integer relation is witnessed by base one or by k and k², and a power list exists using k and 2^n times k^(n−1). Unbounded primes supply primes above every natural threshold.",
+    "preparer": "site-publication-c2c48ad72c47db59d25813fb426df8c0e5d7f781",
+    "reviewer": "site-review-NF8GrkW3Im30d3SuWPUBnysIqKey4G-rvweEtOSS6xM",
+    "source_sha256": "fd183419f1e1abf5badf1c19e0161403e86c089baa023032304b6e699ce4e49e",
+    "target_digest": "7cc8761f6084668e4b98e5192b678c48b4ef8f64e14ebedce91ef7893111c322"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Kagey"
+    ],
+    "locator": "A343825, revision 22, COMMENTS, third entry. The sequence definition is in NAME, and A071537 is defined in the NAME of its linked entry.",
+    "path": "README.md",
+    "prior_credit": "Peter Kagey posed the conjecture in OEIS A343825. The cited TrureTuring theorem proves eventual equality for every positive index and every sufficiently large prime for that index.",
+    "revision": "c2c48ad72c47db59d25813fb426df8c0e5d7f781",
+    "sha256": "fd183419f1e1abf5badf1c19e0161403e86c089baa023032304b6e699ce4e49e"
+  },
+  "source_digest": "fd183419f1e1abf5badf1c19e0161403e86c089baa023032304b6e699ce4e49e",
+  "sources": {
+    "README.md": {
+      "sha256": "fd183419f1e1abf5badf1c19e0161403e86c089baa023032304b6e699ce4e49e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef KageyA343825.Valid (n k m : ℕ) (b : List ℕ) : Prop :=\n  b.head? = some k ∧ b.getLast? = some m ∧ b.Pairwise (· ≤ ·) ∧\n    (∀ x ∈ b, b.count x < n) ∧ ∃ c : ℤ, ((b.prod : ℕ) : ℤ) = c ^ n\n\nopen Classical in\nnoncomputable def KageyA343825.T (n k : ℕ) : ℕ :=\n  if h : ∃ m b, KageyA343825.Valid n k m b then Nat.find h else 0\n\ndef KageyA343825.Relation (k m : ℕ) : Prop :=\n  ∃ e : ℕ → ℤ, e k ≠ 0 ∧ ∏ j ∈ Finset.Icc k m, ((j : ℚ) ^ e j) = 1\n\nopen Classical in\nnoncomputable def KageyA343825.A071537 (k : ℕ) : ℕ :=\n  if h : ∃ m, k ≤ m ∧ KageyA343825.Relation k m then Nat.find h else 0\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 1 ≤ k → ∃ N : ℕ, ∀ p : ℕ, p.Prime → N ≤ p →\n    KageyA343825.T p k = KageyA343825.A071537 k\n",
+    "state": "preparing",
+    "target_digest": "7cc8761f6084668e4b98e5192b678c48b4ef8f64e14ebedce91ef7893111c322"
+  },
+  "target_id": "proposition"
+}
