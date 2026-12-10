@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A one-entry list with k = m satisfies the endpoint and order tests, while an empty list cannot have either required endpoint.",
+      "clause": "sequence-endpoints",
+      "conclusion": "This predicate identifies the possible endpoints of a witness list and makes its largest entry the final term m.",
+      "definitions": "Option-valued endpoints enforce a nonempty list starting at k and ending at m. Pairwise natural order gives the displayed nondecreasing chain.",
+      "dependencies": "List.head?, List.getLast?, and List.Pairwise implement the chain using the natural order supplied by Mathlib.",
+      "hypotheses": "Every entry is a natural number, which matches the stated nonnegative entries and the source starting index k ≥ 0.",
+      "nonvacuity": "The singleton list [k] meets the endpoint and order conditions for every natural starting value k.",
+      "quantifiers": "The existential list ranges over all finite lists, with length implicit and determined by the chosen witness.",
+      "scope_and_credit": "This is the ordered sequence in the NAME of OEIS A343825 at archived HTML line 131, used here on rows n ≥ 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Multiplicity n is excluded and multiplicity n minus one is allowed. Absent values have count zero, which is below n.",
+      "clause": "multiplicity",
+      "conclusion": "The strict Lean inequality captures the wording “no term appears n or more times” in the source.",
+      "definitions": "List.count x counts occurrences of the value x in the list, including its occurrence at the first or last position.",
+      "dependencies": "The constraint uses natural-number list counts and strict natural order from the imported Mathlib environment.",
+      "hypotheses": "The display uses n ≥ 2 for the relevant rows, and each prime p substituted for n satisfies this lower bound.",
+      "nonvacuity": "For n ≥ 2, each entry in a list of distinct values has count one and passes the multiplicity condition.",
+      "quantifiers": "The count inequality is universal over all entries of the candidate list. Every occurring value is therefore checked.",
+      "scope_and_credit": "A343825 NAME gives the multiplicity bound. Its first row is listed separately in EXAMPLE and lies outside the prime-indexed claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The root c may be zero for a zero product and may be one for a singleton list whose sole entry is one.",
+      "clause": "perfect-power",
+      "conclusion": "The equality says that the entire product of the list, with repetitions included, is an exact integer nth power.",
+      "definitions": "The product of the natural list entries is cast to the integers and compared to the nth power of the integer c.",
+      "dependencies": "List.prod, the natural-to-integer coercion and natural powers on the integers express the defining equality.",
+      "hypotheses": "The exponent is the same natural number n that bounds the multiplicities, with n equal to p in the conjecture.",
+      "nonvacuity": "For n ≥ 2 the singleton [1] has product 1 and a permitted multiplicity, so it is a full witness at k = 1.",
+      "quantifiers": "Each chosen list must admit some integer root c, and the root can depend on the list and on its row exponent.",
+      "scope_and_credit": "The nth power with integer root c comes directly from A343825 NAME at archived HTML line 131.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0 the singleton [0] realizes the minimum for n ≥ 2. At k = 1 the singleton [1] realizes the minimum.",
+      "clause": "power-sequence-minimum",
+      "conclusion": "T minimizes the final term m, which is the quantity compared in the conjecture. List length plays no role in the minimum.",
+      "definitions": "Nat.find returns the least natural m satisfying the existential list predicate, and retains attainment through that predicate.",
+      "dependencies": "T depends on the complete Valid predicate and Mathlib’s well-ordering operation Nat.find on the natural endpoints.",
+      "hypotheses": "The source definition is used at n ≥ 2 and k ≥ 0 in the manuscript. The conjecture specializes to prime n and positive k.",
+      "nonvacuity": "For positive k and n ≥ 2, the two distinct entries k and 2^n times k^(n−1) have product (2k)^n and multiplicity one.",
+      "quantifiers": "The minimization ranges over endpoint m for which there exists at least one list satisfying all four list conditions.",
+      "scope_and_credit": "The least-endpoint definition is from A343825 NAME. The source example T(1,k) = k falls beyond the manuscript’s relevant rows.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When k = m = 1 the assignment e(1) = 1 suffices. For k = m > 1 a nonzero exponent of k cannot yield one.",
+      "clause": "integer-exponent-relation",
+      "conclusion": "The relation must involve the first base k with nonzero exponent. The remaining exponents, including the last one, may be zero.",
+      "definitions": "Finset.Icc includes both endpoints. Rational powers with integer exponents allow negative values of e and the product has value exactly one.",
+      "dependencies": "The formula uses natural intervals, a finite product on the rationals, and integer exponentiation in Mathlib.",
+      "hypotheses": "The comparison is taken at k ≥ 1 and m ≥ k. All bases on the interval are therefore positive, including when exponents are negative.",
+      "nonvacuity": "For k > 1 choose m = k² and assign exponents 2 at k and −1 at k², with all other exponents zero.",
+      "quantifiers": "There exists an integer-valued exponent family. Restriction to the finite interval and extension by zero give the finite tuple in the manuscript.",
+      "scope_and_credit": "The comparison condition follows the A071537 link at A343825 line 206 and its full transcription in the pinned Lean file at lines 58–66.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The interval may be a singleton. It contains both endpoints, including the first entry to which the nonzero condition applies.",
+      "clause": "relation-minimum",
+      "conclusion": "A071537(k) is the first endpoint that supports a relation with nonzero first exponent, and its defining property is attainable.",
+      "definitions": "The natural endpoint type is equivalent to the manuscript’s admissible integer endpoints because m is at least the positive index k.",
+      "dependencies": "Nat.find operates on the conjunction of the interval restriction and the Relation predicate, both retained in the frozen target.",
+      "hypotheses": "The positive domain agrees with the recorded A071537 offset. The explicit lower endpoint bound is part of the minimization predicate.",
+      "nonvacuity": "The exponent at base one or the relation between k and k² supplies an admissible endpoint for every k in the conjecture.",
+      "quantifiers": "The existential witness searched by Nat.find is an endpoint m subject to the interval bound and the integer-exponent relation.",
+      "scope_and_credit": "A071537 supplies the comparison minimum. The linked entry’s definition is transcribed in the fixed TrureTuring file and archive.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0, T(n,0) = 0 for n ≥ 2 by the witnessed singleton. This zero arises from minimization.",
+      "clause": "zero-fallback",
+      "conclusion": "The defaults extend the definitions to every natural argument. On the intended domain each value comes from a witnessed minimum.",
+      "definitions": "The displayed T fallback is mirrored by the else branch of A071537. The two branches both use the natural value zero.",
+      "dependencies": "Open Classical allows both existence tests, and Nat.find depends on the witness proposition when it holds.",
+      "hypotheses": "Inside the conjecture, k is positive and p is prime, which puts both minimum computations in domains with witnesses.",
+      "nonvacuity": "The explicit list and exponent witnesses for positive k show that both minima in the equality use their existence branches.",
+      "quantifiers": "Each total Lean definition tests existence of its own endpoint witness across the full natural domain of its arguments.",
+      "scope_and_credit": "Zero on an empty set is the frozen Lean convention stated in the manuscript, independent of the source example row n = 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index k = 1 is included. The prime p = N is included when N is prime, and any nonnegative threshold is permitted.",
+      "clause": "eventual-equality",
+      "conclusion": "The statement requires exact equality of the two minima in the affirmative direction for every prime satisfying the threshold.",
+      "definitions": "The two sides are the attained list endpoint minimum at exponent p and the attained integer-exponent relation endpoint minimum at k.",
+      "dependencies": "The target uses the two frozen minimum definitions and natural-number primality. The pinned upstream claim has the same body.",
+      "hypotheses": "The only restrictions in the equality are k ≥ 1, primality of p, and the lower bound N ≤ p. Its threshold is a natural number.",
+      "nonvacuity": "Primes are unbounded, and both endpoint predicates have witnesses in the stated domain, so the conclusion compares genuine minima.",
+      "quantifiers": "Every positive k is chosen first. Some natural N can depend on k, and the equality then holds for every prime p at least N.",
+      "scope_and_credit": "Peter Kagey’s third A343825 comment is the conjecture. The pinned TrureTuring result proves this full fixed-index scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "37fff93e92a290479ea823e3fe0db911d9ca613ac3657f4b4698c8e38982a125",
+  "repository": "lean4human/L4H-20261210-141056-BB0F-KageyA343825PrimePowerSequenceMinima",
+  "reviewer_operation": "site-review-NF8GrkW3Im30d3SuWPUBnysIqKey4G-rvweEtOSS6xM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The third COMMENTS entry in A343825 fixes k and asks for agreement at all sufficiently large primes. Its NAME supplies the ordered-list, multiplicity, power, and minimization conditions. The linked comparison minimum uses a nonzero first integer exponent and a rational product equal to one. The frozen README and Target retain those clauses, the positive comparison offset, and both witnessed minima over their intended domains. The author-date metadata identifies the OEIS entry, and the complete affirmative proof is attributed to its separate fixed TrureTuring declaration.",
+  "source_digest": "fd183419f1e1abf5badf1c19e0161403e86c089baa023032304b6e699ce4e49e",
+  "target_id": "proposition"
+}
