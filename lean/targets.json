@@ -24,6 +24,30 @@
           "value": "这一猜想把各项重数受限的完全幂搜索，与由连续整数的乘法关系所确定的最小值联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "The source illustrates the special row n = 1 in EXAMPLE. The target ranges over prime rows. It includes k = 1 and p = N when N is prime, and T is also defined for k = 0 in the manuscript.",
+        "correspondence": {
+          "conclusion": "The least attainable endpoint T(p,k) equals the least attainable endpoint A071537(k) for every prime in the threshold range.",
+          "correspondence": "The frozen definitions and wishpool_target_prop have the bodies of the pinned Valid, T, Relation, A071537 and claim after expanding the local name qualifiers and normalizing whitespace.",
+          "definitions": "The source NAME gives a nondecreasing sequence with strict multiplicity bound and integer nth-power product. Its linked A071537 uses an inclusive interval with signed exponents, nonzero first exponent, and product one.",
+          "hypotheses": "The target takes k positive and p prime with p at least the natural threshold N. The relevant T rows have n ≥ 2, and A071537 starts at k = 1.",
+          "reviewer": "site-review-NF8GrkW3Im30d3SuWPUBnysIqKey4G-rvweEtOSS6xM",
+          "scope": "This is the fixed-index eventual equality conjecture. The explicit threshold, exceptional-prime characterization, and prime-row permutation have their own archive entries and obligations.",
+          "source_statement": "A343825 COMMENTS, third entry, asks for equality with A071537 at all sufficiently large primes for each fixed k. The frozen English and Chinese make the dependent threshold explicit."
+        },
+        "dependencies": "The frozen target imports Mathlib for lists, finite products, powers, Nat.find and primality. The proof wrapper binds the affirmative theorem to the recorded TrureTuring revision.",
+        "domains": "The row exponent, endpoints, threshold and list entries are natural numbers. The power root and relation exponents are integers, and products with signed exponents are formed in the rationals.",
+        "evidence": {
+          "audit_sha256": "5d92d2db16af15b2af643c70d4a30e1316fa61fe1d6635822af419188faa1c41",
+          "owner_pull_request": 1,
+          "proposal_sha256": "37fff93e92a290479ea823e3fe0db911d9ca613ac3657f4b4698c8e38982a125"
+        },
+        "nonvacuity": "At positive k the integer relation is witnessed by base one or by k and k², and a power list exists using k and 2^n times k^(n−1). Unbounded primes supply primes above every natural threshold.",
+        "preparer": "site-publication-c2c48ad72c47db59d25813fb426df8c0e5d7f781",
+        "reviewer": "site-review-NF8GrkW3Im30d3SuWPUBnysIqKey4G-rvweEtOSS6xM",
+        "source_sha256": "fd183419f1e1abf5badf1c19e0161403e86c089baa023032304b6e699ce4e49e",
+        "target_digest": "7cc8761f6084668e4b98e5192b678c48b4ef8f64e14ebedce91ef7893111c322"
+      },
       "source": {
         "authors": [
           "Peter Kagey"
@@ -34,7 +58,7 @@
         "revision": "c2c48ad72c47db59d25813fb426df8c0e5d7f781",
         "sha256": "fd183419f1e1abf5badf1c19e0161403e86c089baa023032304b6e699ce4e49e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7cc8761f6084668e4b98e5192b678c48b4ef8f64e14ebedce91ef7893111c322"
     }
   }
