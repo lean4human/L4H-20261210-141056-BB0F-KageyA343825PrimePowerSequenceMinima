@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-141056-BB0F-KageyA343825PrimePowerSequenceMinima",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that for every positive integer $k$, there exists a nonnegative integer $N$ such that $T(p,k)=\\mathrm{A071537}(k)$ for every prime $p\\ge N$.",
+          "title": "Kagey’s OEIS A343825 conjecture on eventual equality of power-sequence minima",
+          "value": "The conjecture connects a bounded-multiplicity search for perfect powers with a minimum determined by multiplicative relations among consecutive integers."
+        },
+        "zh": {
+          "statement": "证明对每个正整数 $k$，都存在非负整数 $N$，使得对每个满足 $p\\ge N$ 的素数 $p$，都有 $T(p,k)=\\mathrm{A071537}(k)$。",
+          "title": "Kagey 的 OEIS A343825 素数次幂数列最小末项猜想",
+          "value": "这一猜想把各项重数受限的完全幂搜索，与由连续整数的乘法关系所确定的最小值联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Kagey"
+        ],
+        "locator": "A343825, revision 22, COMMENTS, third entry. The sequence definition is in NAME, and A071537 is defined in the NAME of its linked entry.",
+        "path": "README.md",
+        "prior_credit": "Peter Kagey posed the conjecture in OEIS A343825. The cited TrureTuring theorem proves eventual equality for every positive index and every sufficiently large prime for that index.",
+        "revision": "c2c48ad72c47db59d25813fb426df8c0e5d7f781",
+        "sha256": "fd183419f1e1abf5badf1c19e0161403e86c089baa023032304b6e699ce4e49e"
+      },
+      "state": "preparing",
+      "target_digest": "7cc8761f6084668e4b98e5192b678c48b4ef8f64e14ebedce91ef7893111c322"
+    }
+  }
 }
